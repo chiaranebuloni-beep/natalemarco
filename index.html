@@ -137,7 +137,7 @@ main{position:relative;flex:1;min-height:0}
 /* ---- configuratore ---- */
 #travel>.card{display:none}
 #cfg{display:flex;flex-direction:column;gap:10px;flex:1;min-height:0}
-#scene{position:relative;flex:none;height:50vh;aspect-ratio:4/5;max-width:100%;margin:0 auto;border-radius:26px;overflow:hidden;border:1px solid var(--line);background:#050506;box-shadow:0 12px 40px rgba(0,0,0,.5)}
+#scene{position:relative;flex:none;height:56vh;aspect-ratio:4/5;max-width:100%;margin:0 auto;border-radius:26px;overflow:hidden;border:1px solid var(--line);background:#050506;box-shadow:0 12px 40px rgba(0,0,0,.5)}
 #roadc{position:absolute;inset:0;width:100%;height:100%}
 #cock{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .stp{position:absolute;mix-blend-mode:multiply;pointer-events:none;background:#fff}
@@ -146,17 +146,18 @@ main{position:relative;flex:1;min-height:0}
 #wsh.spec{background:linear-gradient(160deg,rgba(70,150,255,.6),rgba(255,185,70,.5))}
 #tft{position:absolute;left:38.4%;top:36.7%;width:23.2%;height:10.5%;display:flex;align-items:center;justify-content:center;color:#f4f1ea;overflow:hidden;border-radius:calc(var(--u)*1.2);background:linear-gradient(180deg,#050607,#0b0c0e)}
 #tft b{font-size:calc(var(--u)*11);font-weight:800;line-height:1;letter-spacing:.01em;text-shadow:0 0 12px rgba(255,255,255,.35)}
-.cfgcard{flex:1;min-height:0;display:flex;flex-direction:column}
-.cdots{display:flex;gap:6px;margin-bottom:10px}
+.cfgcard{flex:none;display:flex;flex-direction:column;padding:12px 14px 14px}
+.cdots{display:flex;gap:6px;margin-bottom:8px}
 .cdots i{flex:1;height:4px;border-radius:2px;background:#2a2b2f}.cdots i.on{background:var(--a);box-shadow:0 0 8px rgba(255,45,31,.6)}
-.cfgcard h2{font-size:30px;line-height:1}
-#cOpts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.cfgcard h2{font-size:26px;line-height:1}
+.cfgcard .sub{font-size:13px;margin-top:2px}
+#cOpts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 .opt{flex:1 1 auto;display:flex;align-items:center;justify-content:center;gap:8px;padding:11px 12px;border-radius:24px;border:1.5px dashed #4a4c50;background:#101113;color:#d5d5d5;font-size:19px;cursor:pointer;transition:background .2s}
 .opt.sel{background:var(--a);color:#fff;border:1.5px solid var(--a);box-shadow:0 0 18px rgba(255,45,31,.5)}
 .opt i{width:18px;height:18px;border-radius:50%;border:1.5px solid rgba(255,255,255,.55)}
 .opt.sw{flex:1 1 0;max-width:52px;height:46px;padding:0;border-radius:50%}
 .opt.sw i{width:28px;height:28px;border:2px solid rgba(255,255,255,.7)}
-#cGo{margin-top:auto;width:100%;padding:14px;border-radius:26px;border:0;background:var(--a);color:#fff;font-size:22px;cursor:pointer;box-shadow:0 0 22px rgba(255,45,31,.45)}
+#cGo{margin-top:12px;width:100%;padding:12px;border-radius:24px;border:0;background:var(--a);color:#fff;font-size:22px;cursor:pointer;box-shadow:0 0 22px rgba(255,45,31,.45)}
 #cTime{margin-top:0;height:6px;border-radius:3px;background:#26272a;overflow:hidden}#cTime i{display:block;height:100%;width:0;background:var(--a);box-shadow:0 0 10px rgba(255,45,31,.7)}
 .cfgcard{transition:opacity .25s}.cfgcard.sw{opacity:.0}
 .cfgcard.away{opacity:.45;pointer-events:none}
@@ -221,7 +222,7 @@ main{position:relative;flex:1;min-height:0}
         <path d="M96 56 L83 54 L80 62" stroke-width="2"/>
       </g>
       <circle cx="50" cy="50" r="46" fill="none" stroke="#ff1a0e" stroke-width="5" style="filter:drop-shadow(0 0 3px #ff1a0e)"/>
-    </svg><span id="ini">M</span><i></i></b><b>☰</b></div>
+    </svg><span id="ini">M</span><i></i></b></div>
   </header>
   <main>
     <!-- INTRO -->
