@@ -1,0 +1,8 @@
+.DS_Store
+versioni/
+fonts.html
+fonts-gratis.html
+moto.jpg
+moto.png
+font/gratis/*
+!font/gratis/Barlow-Condensed-800-italic.woff2
