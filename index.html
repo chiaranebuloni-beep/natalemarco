@@ -46,10 +46,15 @@ main{position:relative;flex:1;min-height:0}
 #rib{position:absolute;inset:0;width:100%;height:100%}
 #intro>.hero,#intro>.power,#intro>.bar{position:relative;z-index:1}
 #intro>.hero h1,#intro>.hero .name,#intro>.hero p{text-shadow:0 2px 22px rgba(0,0,0,.85)}
-.hero{flex:1;display:flex;flex-direction:column;justify-content:center;padding:0 6px 56px}
-.hero h1{font-size:clamp(84px,27vw,140px);line-height:.84;text-shadow:0 0 40px rgba(255,45,31,.35)}
+.hero{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:0 6px 56px}
+.emb{position:relative;width:min(44vw,172px);aspect-ratio:1;margin-bottom:14px}
+.emb svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.emb b{position:absolute;inset:0;display:grid;place-items:center;font-size:min(23vw,90px);background:linear-gradient(180deg,#fff,#ff6a5c);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 10px rgba(255,45,31,.5))}
+.emb .spin{transform-origin:100px 100px;animation:espin 14s linear infinite}
+@keyframes espin{to{transform:rotate(360deg)}}
+.hero h1{font-size:clamp(64px,21vw,100px);line-height:.84;text-shadow:0 0 40px rgba(255,45,31,.35)}
 .hero h1 span{color:var(--a)}
-.hero .name{font-size:clamp(34px,10.5vw,54px);margin-top:14px}
+.hero .name{font-size:clamp(24px,7.6vw,34px);margin-top:12px;color:var(--a);white-space:nowrap}
 .hero p{color:var(--dim);margin-top:12px;font-size:15px;line-height:1.45;max-width:300px}
 .power{display:flex;flex-direction:column;align-items:center;width:100%;margin:0 auto 6px;text-align:center}
 #pw{width:150px;height:140px;touch-action:none;cursor:pointer}
@@ -60,8 +65,8 @@ main{position:relative;flex:1;min-height:0}
 .bar span{font-size:21px}
 @media (max-height:760px){
 .hero{padding-bottom:8px}
-.hero h1{font-size:clamp(64px,21vw,104px)}
-.hero .name{font-size:clamp(28px,8.5vw,42px);margin-top:8px}
+.hero h1{font-size:clamp(54px,17vw,78px)}.emb{width:min(32vw,112px);margin-bottom:8px}
+.hero .name{font-size:clamp(22px,7vw,30px);margin-top:6px}
 .hero p{font-size:13.5px;margin-top:8px}
 #pw{width:116px;height:108px}
 .hint{font-size:11px;margin-top:4px}
@@ -239,9 +244,19 @@ main{position:relative;flex:1;min-height:0}
     <section class="view on" id="intro">
       <div id="fx" aria-hidden="true"><i class="floor"></i><i class="horizon"></i><canvas id="rib"></canvas></div>
       <div class="hero">
+        <div class="emb" aria-hidden="true"><svg viewBox="0 0 200 200">
+          <defs><radialGradient id="eg" cx="50%" cy="40%" r="70%"><stop offset="0" stop-color="#2a1210"/><stop offset="1" stop-color="#0a0a0b"/></radialGradient></defs>
+          <g fill="none" stroke="#ff2d1f" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" style="filter:drop-shadow(0 0 3px #ff2d1f)">
+            <path d="M100 22 V4 H128"/><path d="M142 36 L160 18 H190"/><path d="M168 66 H196 V92"/><path d="M178 112 H198"/>
+            <path d="M170 150 L188 168 V190"/><path d="M130 176 V198 H104"/><path d="M70 178 V196 H44"/><path d="M30 150 L12 168 V188"/>
+            <path d="M22 112 H2"/><path d="M32 66 H6 V40"/><path d="M58 36 L40 18 H12"/><path d="M72 24 V8 H48"/>
+          </g>
+          <g fill="#08090a" stroke="#ff2d1f" stroke-width="2"><circle cx="128" cy="4" r="3.5"/><circle cx="190" cy="18" r="3.5"/><circle cx="196" cy="92" r="3.5"/><circle cx="198" cy="112" r="3.5"/><circle cx="188" cy="190" r="3.5"/><circle cx="104" cy="198" r="3.5"/><circle cx="44" cy="196" r="3.5"/><circle cx="12" cy="188" r="3.5"/><circle cx="2" cy="112" r="3.5"/><circle cx="6" cy="40" r="3.5"/><circle cx="12" cy="18" r="3.5"/><circle cx="48" cy="8" r="3.5"/></g>
+          <circle cx="100" cy="100" r="68" fill="url(#eg)" stroke="#ff2d1f" stroke-width="5" style="filter:drop-shadow(0 0 8px #ff2d1f)"/>
+          <circle class="spin" cx="100" cy="100" r="58" fill="none" stroke="rgba(255,120,100,.55)" stroke-width="1.6" stroke-dasharray="3 7"/>
+        </svg><b class="t">M</b></div>
         <h1 class="t" id="titolo"></h1>
         <div class="name t" id="nome"></div>
-        <p id="righe"></p>
       </div>
       <div class="power">
         <svg id="pw" viewBox="0 0 130 120" style="display:block;margin:0 auto" aria-label="Tieni premuto per accendere">
@@ -254,7 +269,7 @@ main{position:relative;flex:1;min-height:0}
         </svg>
         <div class="hint">Tieni premuto per accendere</div>
       </div>
-      <div class="bar t"><span class="l">Tempo</span><span class="m" id="bDate">25 DIC</span><span class="r">Natale</span></div>
+      <div class="bar t"><span class="l">Tempo</span><span class="m" id="bDate">25 DIC</span><span class="r">Regalo</span></div>
     </section>
 
     <!-- VIAGGIO NEL TEMPO -->
@@ -351,9 +366,8 @@ main{position:relative;flex:1;min-height:0}
 /* ====== DA PERSONALIZZARE ====== */
 const CONFIG = {
   nome: "Marco",
-  titolo: ["Buon","Natale"],
-  righe: "Il tuo regalo non sta sotto l'albero. Per trovarlo devi correre nel tempo.",
-  partenza: "2026-12-25",
+  titolo: ["Marco","Sei pronto a giocare?"],
+    partenza: "2026-12-25",
   evento: "2027-05-28T09:00:00",
   biglietto: {
     evento: "Mugello",
@@ -362,7 +376,7 @@ const CONFIG = {
     nomi: "Marco + Giulia",
     nota: "Biglietto simbolico del regalo. Quelli veri arrivano a breve."
   },
-  messaggio: "Buon Natale, amore. Quest'anno il tempo lo corriamo insieme.",
+  messaggio: "Buon compleanno, amore.",
   logo: "motogp-logo.svg",     // se manca appare la scritta
   foto: ""
 };
@@ -370,8 +384,8 @@ const CONFIG = {
 const $=id=>document.getElementById(id);
 const MESI=["GEN","FEB","MAR","APR","MAG","GIU","LUG","AGO","SET","OTT","NOV","DIC"];
 const T0=new Date(CONFIG.partenza+"T12:00:00").getTime(), T1=new Date(CONFIG.evento).getTime();
-$("titolo").innerHTML=`${CONFIG.titolo[0]}<br><span>${CONFIG.titolo[1]}</span>`;
-$("nome").textContent=CONFIG.nome;$("ini").textContent=CONFIG.nome[0];$("righe").textContent=CONFIG.righe;
+$("titolo").textContent=CONFIG.titolo[0];$("nome").textContent=CONFIG.titolo[1];
+$("ini").textContent=CONFIG.nome[0];
 
 const B=CONFIG.biglietto;
 $("tkEv").textContent=B.evento;$("tkLuogo").textContent=B.luogo;$("tkPosti").textContent=B.posti;$("tkNomi").textContent=B.nomi;$("tkNote").textContent=B.nota;
@@ -401,47 +415,47 @@ const S={mode:"intro",p:0,rate:0,vel:0,lastSeg:-1};
 const rib=$("rib"),rc=rib.getContext("2d");let rW=0,rH=0;
 function ribSize(){const d=Math.min(2,devicePixelRatio||1);rW=innerWidth;rH=innerHeight;rib.width=rW*d;rib.height=rH*d;rc.setTransform(d,0,0,d,0,0)}
 ribSize();addEventListener("resize",ribSize);
+let gv=0;
 function ribDraw(t){
   rc.clearRect(0,0,rW,rH);
   const pw=$("pw").getBoundingClientRect();
   const cx=pw.left+pw.width/2,cy=pw.top+pw.height/2+6;
-  const R1=Math.min(rW*.40,150),R2=R1*.74;
-  // posizione del punto rosso: va avanti e indietro lungo l'arco
-  const k=.5+.5*Math.sin(t/2300-1.2),ang=Math.PI*(1.06+.88*k);
-  function arc(R,n,size,col,lit){
-    for(let i=0;i<=n;i++){
-      const u=i/n,an=Math.PI*(1.0+u);
-      const x=cx+R*Math.cos(an),y=cy+R*Math.sin(an);
-      const d=Math.abs(an-ang),near=Math.max(0,1-d/.9);
-      const a=lit?.28+.72*near:.28;
-      rc.fillStyle=lit&&near>0?`rgba(255,${60+80*(1-near)|0},40,${a})`:col.replace('A',a);
-      rc.beginPath();rc.arc(x,y,size*(1+near*(lit?1.1:0)),0,7);rc.fill();
+  const R=Math.min(rW*.43,160),a0=Math.PI*.9,a1=Math.PI*2.1,N=36;
+  gv+=((S.gt||0)-gv)*.09;
+  const v=Math.max(0,Math.min(1,gv+(gv<.02?.012*(1+Math.sin(t/70)):0)));
+  // tacche
+  for(let i=0;i<=N;i++){
+    const u=i/N,an=a0+u*(a1-a0),maj=i%6===0,lit=u<=v+.001&&v>.015;
+    const r1=R*(maj?.82:.9),r2=R;
+    rc.strokeStyle=lit?`rgba(255,${70+90*(1-u)|0},45,${maj?1:.85})`:(maj?"rgba(215,218,225,.85)":"rgba(150,152,158,.5)");
+    rc.lineWidth=maj?3:1.6;rc.lineCap="round";
+    if(lit){rc.shadowColor="#ff2d1f";rc.shadowBlur=8}else rc.shadowBlur=0;
+    rc.beginPath();rc.moveTo(cx+r1*Math.cos(an),cy+r1*Math.sin(an));rc.lineTo(cx+r2*Math.cos(an),cy+r2*Math.sin(an));rc.stroke();
+    if(maj){
+      rc.shadowBlur=0;rc.fillStyle=lit?"#ffb3a8":"rgba(190,193,200,.8)";
+      rc.font='800 italic 13px "Barlow Condensed",sans-serif';rc.textAlign="center";rc.textBaseline="middle";
+      rc.fillText(String(i/6*50),cx+R*.7*Math.cos(an),cy+R*.7*Math.sin(an));
     }
   }
-  arc(R1,70,1.5,"rgba(200,203,210,A)",true);
-  arc(R2,54,1.1,"rgba(150,152,158,A)",false);
-  // cerchietti ai due estremi e in cima
-  rc.strokeStyle="rgba(210,213,220,.8)";rc.lineWidth=1.4;
-  [[Math.PI,R1],[2*Math.PI,R1],[1.5*Math.PI,R1*1.0]].forEach(([an,R])=>{const x=cx+R*Math.cos(an),y=cy+R*Math.sin(an);rc.beginPath();rc.arc(x,y,6,0,7);rc.fillStyle="#08090a";rc.fill();rc.stroke()});
-  // punto rosso luminoso
-  const x=cx+R1*Math.cos(ang),y=cy+R1*Math.sin(ang);
-  const gr=rc.createRadialGradient(x,y,0,x,y,26);gr.addColorStop(0,"rgba(255,45,31,.9)");gr.addColorStop(.35,"rgba(255,45,31,.28)");gr.addColorStop(1,"rgba(255,45,31,0)");
-  rc.fillStyle=gr;rc.beginPath();rc.arc(x,y,26,0,7);rc.fill();
-  rc.fillStyle="#ff2d1f";rc.beginPath();rc.arc(x,y,5.5,0,7);rc.fill();
+  rc.shadowBlur=0;
+  // lancetta
+  const an=a0+v*(a1-a0);
+  rc.save();rc.strokeStyle="#ff2d1f";rc.lineWidth=4;rc.lineCap="round";rc.shadowColor="#ff2d1f";rc.shadowBlur=14;
+  rc.beginPath();rc.moveTo(cx+48*Math.cos(an),cy+48*Math.sin(an));rc.lineTo(cx+R*.93*Math.cos(an),cy+R*.93*Math.sin(an));rc.stroke();rc.restore();
 }
 let ribRun=true;(function loop(t){if(S.mode==="intro")ribDraw(t);requestAnimationFrame(loop)})(0);
 
 /* ---- intro: tieni premuto ---- */
 const ring=$("ring"),pw=$("pw");let prog=0,holdRaf=0,holding=false;
 function tick(){
-  prog+=.013;ring.style.strokeDashoffset=100*(1-prog);rev(prog*.5);if(Math.floor(prog*16)%2===0)vib(10);
+  prog+=.013;S.gt=Math.min(1,prog)*.92;ring.style.strokeDashoffset=100*(1-prog);rev(prog*.5);if(Math.floor(prog*16)%2===0)vib(10);
   if(prog>=1){begin();return}
   holdRaf=requestAnimationFrame(tick);
 }
 pw.addEventListener("pointerdown",e=>{e.preventDefault();if(S.mode!=="intro")return;engineOff();engineStart();holding=true;pw.classList.add("hold");holdRaf=requestAnimationFrame(tick)});
-["pointerup","pointercancel","pointerleave"].forEach(ev=>pw.addEventListener(ev,()=>{if(S.mode!=="intro"||!holding)return;holding=false;pw.classList.remove("hold");cancelAnimationFrame(holdRaf);prog=0;ring.style.strokeDashoffset=100;engineOff()}));
+["pointerup","pointercancel","pointerleave"].forEach(ev=>pw.addEventListener(ev,()=>{if(S.mode!=="intro"||!holding)return;holding=false;pw.classList.remove("hold");cancelAnimationFrame(holdRaf);prog=0;S.gt=0;ring.style.strokeDashoffset=100;engineOff()}));
 function begin(){
-  holding=false;pw.classList.remove("hold");vib([60,40,120]);beep(1200,.12,.06);S.mode="travel";
+  holding=false;S.gt=0;pw.classList.remove("hold");vib([60,40,120]);beep(1200,.12,.06);S.mode="travel";
   $("intro").classList.remove("on");$("travel").classList.add("on");cfgInit();
 }
 
