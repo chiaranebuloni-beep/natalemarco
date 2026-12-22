@@ -28,7 +28,7 @@ header{display:flex;justify-content:space-between;align-items:center;height:56px
 .pill b{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-size:18px}
 .pill b:first-child{position:relative;background:transparent;color:#fff;font-size:22px;overflow:visible;z-index:0}
 .pill b:first-child .crk{position:absolute;inset:0;width:100%;height:100%;z-index:-1;overflow:hidden;border-radius:50%}
-.pill b:first-child span{position:relative;background:linear-gradient(180deg,#fff,#ff6a5c);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none}
+.pill b:first-child span{position:relative;background:linear-gradient(180deg,#fff,#ff2d1f);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none}
 .pill b:first-child i{position:absolute;right:-2px;bottom:-1px;width:10px;height:10px;border-radius:50%;background:#2dff6a;border:2px solid #111214;box-shadow:0 0 6px #2dff6a;animation:bl2 1.6s infinite}
 @keyframes spin{to{transform:rotate(360deg)}}@keyframes bl2{50%{opacity:.35}}
 .pill b:last-child{background:#1a1b1d;color:#cfcfcf}
@@ -50,7 +50,7 @@ main{position:relative;flex:1;min-height:0}
 .emb{position:relative;width:min(46vw,184px);aspect-ratio:1;margin-bottom:14px;border-radius:50%;background:#111214;border:1px solid var(--line);padding:6%;box-shadow:0 0 50px rgba(255,45,31,.18)}
 .embo{position:relative;width:100%;height:100%}
 .embo svg{position:absolute;inset:0;width:100%;height:100%;overflow:hidden;border-radius:50%}
-.embo b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;line-height:1;padding-top:.06em;font-size:min(25vw,100px);background:linear-gradient(180deg,#fff,#ff6a5c);-webkit-background-clip:text;background-clip:text;color:transparent}
+.embo b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;line-height:1;padding-top:.06em;font-size:min(25vw,100px);background:linear-gradient(180deg,#fff,#ff2d1f);-webkit-background-clip:text;background-clip:text;color:transparent}
 .emb>i{position:absolute;right:7%;bottom:7%;width:13%;height:13%;border-radius:50%;background:#2dff6a;border:3px solid #111214;box-shadow:0 0 8px #2dff6a;animation:bl2 1.6s infinite}
 .emb2{margin-bottom:16px}
 .hero h1{font-size:clamp(64px,21vw,100px);line-height:.84;text-shadow:0 0 40px rgba(255,45,31,.35)}
@@ -116,7 +116,7 @@ main{position:relative;flex:1;min-height:0}
 .lab{font-family:var(--titoli);font-style:italic;font-weight:800;font-stretch:100%;text-transform:uppercase;letter-spacing:.2em;color:var(--dim);font-size:15px}
 #gantry{display:flex;justify-content:center;gap:12px;margin-top:20px}
 #gantry i{width:clamp(34px,11vw,52px);height:clamp(34px,11vw,52px);border-radius:50%;background:#2b0a08;display:block;box-shadow:inset 0 0 0 3px #190504;transition:background .05s,box-shadow .05s}
-#gantry i.on{background:#ff1a0e;box-shadow:0 0 28px 6px rgba(255,26,14,.75),inset 0 0 0 3px #ff5a4d}
+#gantry i.on{background:#ff2d1f;box-shadow:0 0 28px 6px rgba(255,45,31,.75),inset 0 0 0 3px #ff5a4d}
 #hStage{position:relative;perspective:900px;width:min(78vw,330px);height:min(74vw,310px);margin:0 auto 6px;touch-action:none;cursor:grab}
 #helmet{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;will-change:transform}
 #hShadow{position:absolute;left:12%;right:12%;bottom:-4%;height:9%;border-radius:50%;background:radial-gradient(ellipse,rgba(255,45,31,.45),transparent 70%);filter:blur(6px)}
@@ -232,12 +232,12 @@ main{position:relative;flex:1;min-height:0}
     <div class="pill"><b class="t"><svg class="crk" viewBox="0 0 100 100" aria-hidden="true">
       <defs><clipPath id="cc"><circle cx="50" cy="50" r="44"/></clipPath><radialGradient id="cg" cx="50%" cy="38%" r="70%"><stop offset="0" stop-color="#26100f"/><stop offset="1" stop-color="#0c0c0d"/></radialGradient></defs>
       <circle cx="50" cy="50" r="46" fill="url(#cg)"/>
-      <g clip-path="url(#cc)" fill="none" stroke="#ff1a0e" stroke-linecap="round" stroke-linejoin="round" opacity=".75" style="filter:drop-shadow(0 0 2px #ff1a0e)">
+      <g clip-path="url(#cc)" fill="none" stroke="#ff2d1f" stroke-linecap="round" stroke-linejoin="round" opacity=".75" style="filter:drop-shadow(0 0 2px #ff2d1f)">
         <path d="M84 24 L72 30 L70 40" stroke-width="2"/><path d="M50 4 L53 16" stroke-width="2"/><path d="M16 26 L28 32 L30 42" stroke-width="2"/>
         <path d="M6 62 L19 60 L24 68" stroke-width="2"/><path d="M30 96 L34 84" stroke-width="2"/><path d="M72 94 L68 82 L78 76" stroke-width="2"/>
         <path d="M96 56 L83 54 L80 62" stroke-width="2"/>
       </g>
-      <circle cx="50" cy="50" r="46" fill="none" stroke="#ff1a0e" stroke-width="5" style="filter:drop-shadow(0 0 3px #ff1a0e)"/>
+      <circle cx="50" cy="50" r="46" fill="none" stroke="#ff2d1f" stroke-width="5" style="filter:drop-shadow(0 0 3px #ff2d1f)"/>
     </svg><span id="ini">M</span><i></i></b></div>
   </header>
   <main>
