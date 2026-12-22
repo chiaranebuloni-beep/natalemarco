@@ -47,11 +47,12 @@ main{position:relative;flex:1;min-height:0}
 #intro>.hero,#intro>.power,#intro>.bar{position:relative;z-index:1}
 #intro>.hero h1,#intro>.hero .name,#intro>.hero p{text-shadow:0 2px 22px rgba(0,0,0,.85)}
 .hero{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:0 6px 56px}
-.emb{position:relative;width:min(44vw,172px);aspect-ratio:1;margin-bottom:14px}
-.emb svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.emb b{position:absolute;inset:0;display:grid;place-items:center;font-size:min(23vw,90px);background:linear-gradient(180deg,#fff,#ff6a5c);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 10px rgba(255,45,31,.5))}
-.emb .spin{transform-origin:100px 100px;animation:espin 14s linear infinite}
-@keyframes espin{to{transform:rotate(360deg)}}
+.emb{position:relative;width:min(46vw,184px);aspect-ratio:1;margin-bottom:14px;border-radius:50%;background:#111214;border:1px solid var(--line);padding:6%;box-shadow:0 0 50px rgba(255,45,31,.18)}
+.embo{position:relative;width:100%;height:100%}
+.embo svg{position:absolute;inset:0;width:100%;height:100%;overflow:hidden;border-radius:50%}
+.embo b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;line-height:1;padding-top:.06em;font-size:min(25vw,100px);background:linear-gradient(180deg,#fff,#ff6a5c);-webkit-background-clip:text;background-clip:text;color:transparent}
+.emb>i{position:absolute;right:7%;bottom:7%;width:13%;height:13%;border-radius:50%;background:#2dff6a;border:3px solid #111214;box-shadow:0 0 8px #2dff6a;animation:bl2 1.6s infinite}
+.emb2{margin-bottom:16px}
 .hero h1{font-size:clamp(64px,21vw,100px);line-height:.84;text-shadow:0 0 40px rgba(255,45,31,.35)}
 .hero h1 span{color:var(--a)}
 .hero .name{font-size:clamp(24px,7.6vw,34px);margin-top:12px;color:var(--a);white-space:nowrap}
@@ -65,7 +66,7 @@ main{position:relative;flex:1;min-height:0}
 .bar span{font-size:21px}
 @media (max-height:760px){
 .hero{padding-bottom:8px}
-.hero h1{font-size:clamp(54px,17vw,78px)}.emb{width:min(32vw,112px);margin-bottom:8px}
+.hero h1{font-size:clamp(54px,17vw,78px)}.emb{width:min(34vw,124px);margin-bottom:8px}
 .hero .name{font-size:clamp(22px,7vw,30px);margin-top:6px}
 .hero p{font-size:13.5px;margin-top:8px}
 #pw{width:116px;height:108px}
@@ -244,17 +245,7 @@ main{position:relative;flex:1;min-height:0}
     <section class="view on" id="intro">
       <div id="fx" aria-hidden="true"><i class="floor"></i><i class="horizon"></i><canvas id="rib"></canvas></div>
       <div class="hero">
-        <div class="emb" aria-hidden="true"><svg viewBox="0 0 200 200">
-          <defs><radialGradient id="eg" cx="50%" cy="40%" r="70%"><stop offset="0" stop-color="#2a1210"/><stop offset="1" stop-color="#0a0a0b"/></radialGradient></defs>
-          <g fill="none" stroke="#ff2d1f" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" style="filter:drop-shadow(0 0 3px #ff2d1f)">
-            <path d="M100 22 V4 H128"/><path d="M142 36 L160 18 H190"/><path d="M168 66 H196 V92"/><path d="M178 112 H198"/>
-            <path d="M170 150 L188 168 V190"/><path d="M130 176 V198 H104"/><path d="M70 178 V196 H44"/><path d="M30 150 L12 168 V188"/>
-            <path d="M22 112 H2"/><path d="M32 66 H6 V40"/><path d="M58 36 L40 18 H12"/><path d="M72 24 V8 H48"/>
-          </g>
-          <g fill="#08090a" stroke="#ff2d1f" stroke-width="2"><circle cx="128" cy="4" r="3.5"/><circle cx="190" cy="18" r="3.5"/><circle cx="196" cy="92" r="3.5"/><circle cx="198" cy="112" r="3.5"/><circle cx="188" cy="190" r="3.5"/><circle cx="104" cy="198" r="3.5"/><circle cx="44" cy="196" r="3.5"/><circle cx="12" cy="188" r="3.5"/><circle cx="2" cy="112" r="3.5"/><circle cx="6" cy="40" r="3.5"/><circle cx="12" cy="18" r="3.5"/><circle cx="48" cy="8" r="3.5"/></g>
-          <circle cx="100" cy="100" r="68" fill="url(#eg)" stroke="#ff2d1f" stroke-width="5" style="filter:drop-shadow(0 0 8px #ff2d1f)"/>
-          <circle class="spin" cx="100" cy="100" r="58" fill="none" stroke="rgba(255,120,100,.55)" stroke-width="1.6" stroke-dasharray="3 7"/>
-        </svg><b class="t">M</b></div>
+        <div class="pill emb2" id="emb2" aria-hidden="true"></div>
         <h1 class="t" id="titolo"></h1>
         <div class="name t" id="nome"></div>
       </div>
@@ -385,7 +376,7 @@ const $=id=>document.getElementById(id);
 const MESI=["GEN","FEB","MAR","APR","MAG","GIU","LUG","AGO","SET","OTT","NOV","DIC"];
 const T0=new Date(CONFIG.partenza+"T12:00:00").getTime(), T1=new Date(CONFIG.evento).getTime();
 $("titolo").textContent=CONFIG.titolo[0];$("nome").textContent=CONFIG.titolo[1];
-$("ini").textContent=CONFIG.nome[0];
+$("ini").textContent=CONFIG.nome[0];$("emb2").innerHTML=document.querySelector("header .pill").innerHTML;
 
 const B=CONFIG.biglietto;
 $("tkEv").textContent=B.evento;$("tkLuogo").textContent=B.luogo;$("tkPosti").textContent=B.posti;$("tkNomi").textContent=B.nomi;$("tkNote").textContent=B.nota;
@@ -463,7 +454,6 @@ function begin(){
 const STEPS=[
   {t:"Colore",s:"Scegli il colore della tua moto",sw:1,o:[["Rosso","rosso","#d6150c"],["Bianco","bianco","#efefef"],["Nero","nero","#18181a"],["Blu","blu","#0f2fb0"],["Arancio","arancio","#f2500a"]]},
   {t:"Striscia",s:"Il colore della striscia sul serbatoio",sw:1,o:[["Bianca","#ffffff","#f2f2f2"],["Rossa","#e0180e","#e0180e"],["Nera","#101010","#101010"],["Oro","#d9a92b","#d9a92b"]]},
-  {t:"Cupolino",s:"Scegli il vetro",o:[["Fumé","fume"],["Chiaro","chiaro"],["Specchiato","spec"]]},
   {t:"Ambiente",s:"Che luce vuoi intorno",o:[["Tramonto","tram"],["Giorno","gio"],["Notte","not"]]}
 ];
 const AMBS={tram:{sk0:"#0a0a0c",sk1:"#40160f",g0:"#2b0f0a",g1:"#0a0a0c",glow:"255,45,31",gl:.40,road:"#17181b"},
@@ -493,8 +483,7 @@ function pick(i,k,el,quiet){
   const o=STEPS[i].o[k];
   if(i===0)$("cock").src="cockpit/"+o[1]+".webp?v=2";
   if(i===1){$("stp1").style.background=$("stp2").style.background=o[1]}
-  if(i===2){$("wsh").className=o[1]==="fume"?"":o[1]}
-  if(i===3){AMB=AMBS[o[1]]}
+  if(i===2){AMB=AMBS[o[1]]}
 }
 function nextStep(){
   const c=$("cCard");if(c.classList.contains("sw"))return;
