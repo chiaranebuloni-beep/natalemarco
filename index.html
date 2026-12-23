@@ -312,6 +312,9 @@ main{position:relative;flex:1;min-height:0}
 #reveal .glass{padding:1.8dvh 16px}
 #reveal #cd b{font-size:min(5dvh,38px)}
 #reveal #endLogo .logo,#reveal #endLogo .logo-fb{max-height:min(7dvh,56px);margin:0 auto}
+/* ultima pagina: tutto raccolto al centro */
+#reveal.scene{justify-content:center;gap:2.2dvh;padding-top:max(2dvh,env(safe-area-inset-top));padding-bottom:max(2dvh,env(safe-area-inset-bottom))}
+#reveal #askT .t{text-align:center}
 </style>
 </head>
 <body>
@@ -434,10 +437,10 @@ main{position:relative;flex:1;min-height:0}
 
 <!-- Rivelazione -->
 <section class="scene" id="reveal">
-  <div class="st" id="askT"><div class="t">Pronto a scendere<br><b>in pista?</b></div></div>
+  <div class="st" id="askT"><div class="t">Il regalo per i tuoi<br><b>30 anni</b></div></div>
   <div class="tk st" id="ticket">
     <div class="tk-top">
-      <div class="tk-lab t">Regalo per i tuoi 30 anni</div>
+      <div class="tk-lab t">Biglietto MotoGP</div>
       <div class="tk-ev"><div class="place t" id="tkEv"></div></div>
       <div class="tk-date t" id="tkDate"></div>
     </div>
