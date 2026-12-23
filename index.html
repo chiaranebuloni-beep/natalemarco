@@ -321,7 +321,7 @@ main{position:relative;flex:1;min-height:0}
 #intro.view{top:-58px;padding-top:10px;padding-bottom:max(10px,env(safe-area-inset-bottom))}
 #intro>.hero{padding-top:2dvh}
 #intro>.power{flex:1;justify-content:flex-start;padding-bottom:4dvh}
-#intro .power #pw{margin-top:auto!important;margin-bottom:0!important}
+#intro .power #pw{position:relative;margin-top:auto!important;margin-bottom:0!important}
 #intro .power .hint{margin-top:auto}
 @media (max-height:640px){#intro>.hero{padding-top:0}#intro>.power{padding-bottom:1dvh}}
 </style>
@@ -522,11 +522,20 @@ const rib=$("rib"),rc=rib.getContext("2d");let rW=0,rH=0;
 function ribSize(){const d=Math.min(2,devicePixelRatio||1);rW=innerWidth;rH=innerHeight;rib.width=rW*d;rib.height=rH*d;rc.setTransform(d,0,0,d,0,0)}
 ribSize();addEventListener("resize",ribSize);
 let gv=0;
+/* il contachilometri (tacche + pulsante) sta a meta' esatta tra le due frasi */
+function centraContachilometri(R){
+  const b=$("pw"),sopra=$("nome").getBoundingClientRect().bottom,sotto=document.querySelector("#intro .hint").getBoundingClientRect().top;
+  const r=b.getBoundingClientRect(),ora=parseFloat(b.style.top)||0;
+  // le tacche vanno da cy-R a cy+0.31R: il loro centro e' 0.345R sopra cy
+  const nuovo=(sopra+sotto)/2+.345*R-6-(r.top+r.height/2-ora);
+  if(Math.abs(nuovo-ora)>.5)b.style.top=nuovo+"px";
+  return b.getBoundingClientRect();
+}
 function ribDraw(t){
   rc.clearRect(0,0,rW,rH);
-  const pw=$("pw").getBoundingClientRect();
-  const cx=pw.left+pw.width/2,cy=pw.top+pw.height/2+6;
   const R=Math.min(rW*.43,160,rH*.245),a0=Math.PI*.9,a1=Math.PI*2.1,N=36;
+  const pw=centraContachilometri(R),cv=rib.getBoundingClientRect();
+  const cx=pw.left+pw.width/2-cv.left,cy=pw.top+pw.height/2+6-cv.top;
   gv+=((S.gt||0)-gv)*.09;
   const v=Math.max(0,Math.min(1,gv+(gv<.02?.012*(1+Math.sin(t/70)):0)));
   // tacche
