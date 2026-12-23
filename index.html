@@ -317,6 +317,13 @@ main{position:relative;flex:1;min-height:0}
 #reveal #askT .t{text-align:center}
 /* home: la scritta sta staccata dal contachilometri */
 #intro .power .hint{margin-top:4.5dvh}
+/* home distribuita: icona e scritte in cima, contachilometri nel mezzo, istruzione in fondo */
+#intro.view{top:-58px;padding-top:10px;padding-bottom:max(10px,env(safe-area-inset-bottom))}
+#intro>.hero{padding-top:2dvh}
+#intro>.power{flex:1;justify-content:flex-start;padding-bottom:4dvh}
+#intro .power #pw{margin-top:auto!important;margin-bottom:0!important}
+#intro .power .hint{margin-top:auto}
+@media (max-height:640px){#intro>.hero{padding-top:0}#intro>.power{padding-bottom:1dvh}}
 </style>
 </head>
 <body>
