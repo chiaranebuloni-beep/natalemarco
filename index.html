@@ -315,6 +315,8 @@ main{position:relative;flex:1;min-height:0}
 /* ultima pagina: tutto raccolto al centro */
 #reveal.scene{justify-content:center;gap:2.2dvh;padding-top:max(2dvh,env(safe-area-inset-top));padding-bottom:max(2dvh,env(safe-area-inset-bottom))}
 #reveal #askT .t{text-align:center}
+/* home: la scritta sta staccata dal contachilometri */
+#intro .power .hint{margin-top:4.5dvh}
 </style>
 </head>
 <body>
@@ -397,7 +399,6 @@ main{position:relative;flex:1;min-height:0}
 <section class="scene" id="cake">
   <h2 class="t" id="ckT">Soffia sulle<br>candeline</h2>
   <div id="aria" aria-hidden="true"></div>
-  <div id="ckSub">Avvicina la bocca al telefono</div>
   <div id="candles"></div>
   <div id="ckCake" aria-hidden="true"><i></i></div>
   <button type="button" id="ckBtn" class="t">Tieni premuto</button>
@@ -754,8 +755,8 @@ function cake(done){
     for(let k=0;k<10;k++){const c=document.createElement("div");c.className="c";c.innerHTML="<i></i>";row.appendChild(c);all.push(c)}
     box.appendChild(row)}
   sc.classList.add("on");
-  let ready=false,finito=false,giu=0;
-  all.forEach((c,i)=>setTimeout(()=>{c.classList.add("on");if(i%3===0){beep(500+i*22,.05,.03);vib(8)}},500+i*65));
+  let finito=false,giu=0;
+  const accese=all.map((c,i)=>setTimeout(()=>{c.classList.add("on");if(i%3===0){beep(500+i*22,.05,.03);vib(8)}},300+i*45));
   const vive=()=>all.filter(c=>c.classList.contains("on"));
   function spegni(n){
     const v=vive();
@@ -774,7 +775,7 @@ function cake(done){
     },900);
   }
   const aria=$("aria");aria.innerHTML="";
-  let vento=0,da=0;
+  let vento=0;
   function scia(){
     const r=box.getBoundingClientRect(),w=innerWidth,h=innerHeight,p=document.createElement("i");
     const x=w*.5+(Math.random()-.5)*w*.3, tx=r.left+Math.random()*r.width;
@@ -785,15 +786,17 @@ function cake(done){
   function molla(){clearInterval(giu);clearInterval(vento);giu=0;vento=0;box.classList.remove("soffio");$("ckBtn").classList.remove("on")}
   const btn=$("ckBtn");sc.onpointerdown=null;
   btn.onpointerdown=e=>{
-    if(!ready||finito||giu)return;
-    e.preventDefault();try{btn.setPointerCapture(e.pointerId)}catch(x){}btn.classList.add("on");vib(20);
-    vento=setInterval(()=>{scia();scia()},45);scia();
-    da=performance.now();
-    giu=setInterval(()=>{if(performance.now()-da<450)return;box.classList.add("soffio");spegni(1)},130);
+    if(finito||giu)return;
+    e.preventDefault();try{btn.setPointerCapture(e.pointerId)}catch(x){}btn.classList.add("on");
+    // se tocca mentre si stanno ancora accendendo, si accendono tutte subito
+    accese.forEach(clearTimeout);all.forEach(c=>{if(!c.classList.contains("out"))c.classList.add("on")});
+    // il soffio parte nell'istante del tocco
+    box.classList.add("soffio");for(let i=0;i<8;i++)scia();spegni(2);
+    vento=setInterval(()=>{scia();scia()},45);
+    giu=setInterval(()=>spegni(1),110);
   };
   btn.onpointerup=btn.onpointercancel=btn.onlostpointercapture=molla;
   btn.oncontextmenu=e=>e.preventDefault();
-  setTimeout(()=>{ready=true},500+30*65+300);
 }
 function quiz(done){
   const box=$("qOpts"),msg=$("qMsg");box.innerHTML="";msg.textContent="";msg.className="t";
