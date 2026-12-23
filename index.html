@@ -64,6 +64,7 @@ main{position:relative;flex:1;min-height:0}
 .hint{width:100%;text-align:center;color:var(--dim);font-size:13px;letter-spacing:.16em;text-transform:uppercase;margin-top:8px}
 .bar{margin-top:16px;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px;border-radius:30px;border:1.5px dashed #4a4c50;background:repeating-linear-gradient(135deg,#222326 0 3px,#1a1b1d 3px 8px)}
 .bar span{font-size:21px}
+#intro>.power{margin-bottom:28px}
 @media (max-height:760px){
 .hero{padding-bottom:8px}
 .hero h1{font-size:clamp(54px,17vw,78px)}.emb{width:min(34vw,124px);margin-bottom:8px}
@@ -268,7 +269,6 @@ main{position:relative;flex:1;min-height:0}
         </svg>
         <div class="hint">Tieni premuto per accendere</div>
       </div>
-      <div class="bar t"><span class="l">Tempo</span><span class="m" id="bDate">25 DIC</span><span class="r">Regalo</span></div>
     </section>
 
     <!-- VIAGGIO NEL TEMPO -->
@@ -394,7 +394,7 @@ const B=CONFIG.biglietto;
 $("tkEv").textContent=B.evento;$("tkLuogo").textContent=B.luogo;$("tkPosti").textContent=B.posti;$("tkNomi").textContent=B.nomi;$("tkNote").textContent=B.nota;
 (function(){let h="",x=0;const r=n=>{x=(x*9301+49297)%233280;return x/233280};for(let i=0;i<64;i++){h+=`<span style="display:inline-block;width:${1+Math.floor(r()*4)}px;height:100%;background:#d8d3c8;margin-right:${1+Math.floor(r()*3)}px"></span>`}$("tkBar").innerHTML=`<div style="display:flex;height:100%;overflow:hidden">${h}</div>`})();
 const fmt=t=>{const d=new Date(t);return String(d.getDate()).padStart(2,"0")+" "+MESI[d.getMonth()]};
-$("tkDate").textContent=fmt(T1)+" "+new Date(T1).getFullYear();$("lA").textContent=fmt(T0);$("bDate").textContent=fmt(T0);
+$("tkDate").textContent=fmt(T1)+" "+new Date(T1).getFullYear();$("lA").textContent=fmt(T0);
 document.querySelectorAll(".logo-slot").forEach(s=>{
   const img=new Image();img.className="logo";img.alt="MotoGP";img.src=CONFIG.logo;
   img.onerror=()=>{s.innerHTML='<div class="logo-fb t">Moto<b>GP</b></div>'};s.appendChild(img);
@@ -551,7 +551,6 @@ function render(){
   if(cur!==S.lastSeg){S.lastSeg=cur;vib(6);beep(300+cur*14,.025,.03,"square")}
   const t=T0+(T1-T0)*p,d=new Date(t);
   $("dDay").textContent=fmt(t);$("dSlash").textContent="/ "+d.getFullYear();
-  $("bDate").textContent=$("dDay").textContent;
 }
 function pToX(e){const r=track.getBoundingClientRect();return Math.max(0,Math.min(1,(e.clientX-r.left-8)/(r.width-16)))}
 let dragging=false;
