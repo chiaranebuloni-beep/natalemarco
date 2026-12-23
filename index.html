@@ -143,7 +143,7 @@ main{position:relative;flex:1;min-height:0}
 #reveal #endLogo .logo,#reveal #endLogo .logo-fb{max-height:44px;margin:6px auto 4px}
 @media (max-height:680px){#reveal{gap:7px}#reveal .glass{padding:8px 14px}#reveal #cd b{font-size:26px}#reveal .tk-bar{height:20px}}
 /* ---- torta: 30 candeline ---- */
-#cake{z-index:5;background:radial-gradient(90% 50% at 50% 55%,rgba(255,120,40,.22),transparent 70%),#08080a;transition:opacity .7s,background 1.2s}
+#cake{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;z-index:5;background:radial-gradient(90% 50% at 50% 55%,rgba(255,120,40,.22),transparent 70%),#08080a;transition:opacity .7s,background 1.2s}
 #cake.spente{background:radial-gradient(90% 50% at 50% 45%,rgba(255,45,31,.34),transparent 70%),#08080a}
 #ckT{font-size:clamp(34px,10.5vw,48px);line-height:.95;color:#f4f1ea}
 #ckSub{color:var(--dim);font-size:14px;margin-top:6px;min-height:20px}
@@ -168,7 +168,7 @@ main{position:relative;flex:1;min-height:0}
 #cake.spente #candles,#cake.spente #ckT,#cake.spente #ckSub{display:none}
 #cake.spente #ckCake{display:none}
 #ckWish b{display:block;white-space:nowrap;font-size:min(26vw,17vh,128px);line-height:.86;color:var(--a);text-shadow:0 0 50px rgba(255,45,31,.7)}
-#ckWish span{display:block;white-space:nowrap;font-size:min(9vw,44px);line-height:.95;color:#f4f1ea;margin-top:8px}
+#ckWish span{display:block;white-space:nowrap;font-size:min(7.9vw,40px);line-height:.95;color:#f4f1ea;margin-top:8px}
 #ckWish small{display:block;font-size:16px;color:#cfd1d6;margin-top:14px}
 .cf{position:fixed;top:-20px;width:8px;height:14px;z-index:6;pointer-events:none;animation:cade linear forwards}
 @keyframes cade{to{transform:translate3d(var(--dx),108vh,0) rotate(720deg)}}
@@ -291,6 +291,20 @@ main{position:relative;flex:1;min-height:0}
 #intro>.hero{flex:none;padding:5vh 6px 0;padding-top:5dvh}
 #intro>.power{flex:1;justify-content:center;margin-bottom:0;padding-bottom:4vh;min-height:0}
 @media (max-height:640px){#intro>.hero{padding-top:2dvh}#intro>.power{padding-bottom:0}}
+/* ultima pagina: distribuita su tutta l'altezza */
+#reveal.scene{justify-content:space-between;gap:8px;padding-top:max(3dvh,env(safe-area-inset-top));padding-bottom:max(3.5dvh,env(safe-area-inset-bottom))}
+#reveal .tk-top{padding:2.4dvh 18px 1.6dvh}
+#reveal .tk-lab{font-size:11px}
+#reveal .tk-ev .place{font-size:min(5.6dvh,42px)}
+#reveal .tk-date{font-size:min(5.8dvh,44px)}
+#reveal .tk-bot{padding:3dvh 18px 1.8dvh}
+#reveal .tk-grid{gap:1.4dvh 12px}
+#reveal .tk-grid small{font-size:10px}
+#reveal .tk-grid span{font-size:min(2.4dvh,18px)}
+#reveal .tk-bar{height:min(5dvh,42px);margin-top:1.6dvh}
+#reveal .glass{padding:1.8dvh 16px}
+#reveal #cd b{font-size:min(5dvh,38px)}
+#reveal #endLogo .logo,#reveal #endLogo .logo-fb{max-height:min(7dvh,56px);margin:0 auto}
 </style>
 </head>
 <body>
@@ -371,11 +385,11 @@ main{position:relative;flex:1;min-height:0}
 <div id="toast" class="t"></div>
 <!-- Torta -->
 <section class="scene" id="cake">
-  <h2 class="t" id="ckT">Soffia sulle candeline</h2>
+  <h2 class="t" id="ckT">Tieni premuto<br>e soffia</h2>
   <div id="ckSub">30, una per ogni anno</div>
   <div id="candles"></div>
   <div id="ckCake" aria-hidden="true"><i></i></div>
-  <div id="ckWish"><b class="t">30 anni</b><span class="t">Buon compleanno, Marco</span><small>Questo è il tuo regalo, in anticipo</small></div>
+  <div id="ckWish"><b class="t">30 anni</b><span class="t">Buon non compleanno, Marco</span><small>Questo è il tuo regalo, in anticipo</small></div>
 </section>
 
 <div id="flash"></div>
@@ -423,7 +437,8 @@ main{position:relative;flex:1;min-height:0}
       <div class="tk-grid">
         <div><small>Luogo</small><span id="tkLuogo"></span></div>
         <div><small>Posti</small><span id="tkPosti"></span></div>
-        <div style="grid-column:1/3"><small>Intestato a</small><span id="tkNomi"></span></div>
+        <div><small>Giorni</small><span>3</span></div>
+        <div><small>Intestato a</small><span id="tkNomi"></span></div>
       </div>
       <div class="tk-bar" id="tkBar"></div>
       <div class="tk-note" id="tkNote"></div>
@@ -719,13 +734,7 @@ function circuitPlay(done){
     else{sc.classList.add("fin");vib([60,40,120]);beep(880,.3,.07);setTimeout(()=>quiz(done),900)}
   })(t0);
 }
-/* ---- torta: si soffia nel microfono, o si toccano le fiamme ---- */
-let micP=null;
-function askMic(){
-  try{ctx();if(ac.state==="suspended")ac.resume()}catch(e){}
-  const md=navigator.mediaDevices;
-  micP=md&&md.getUserMedia?md.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}}).catch(()=>null):Promise.resolve(null);
-}
+/* ---- torta: tieni premuto e soffia (niente microfono) ---- */
 function cake(done){
   const sc=$("cake"),box=$("candles");box.innerHTML="";sc.classList.remove("spente");box.classList.remove("soffio");
   const all=[];
@@ -733,7 +742,7 @@ function cake(done){
     for(let k=0;k<10;k++){const c=document.createElement("div");c.className="c";c.innerHTML="<i></i>";row.appendChild(c);all.push(c)}
     box.appendChild(row)}
   sc.classList.add("on");
-  let ready=false,finito=false,stream=null,raf=0;
+  let ready=false,finito=false,giu=0;
   all.forEach((c,i)=>setTimeout(()=>{c.classList.add("on");if(i%3===0){beep(500+i*22,.05,.03);vib(8)}},500+i*65));
   const vive=()=>all.filter(c=>c.classList.contains("on"));
   function spegni(n){
@@ -743,7 +752,7 @@ function cake(done){
     if(!v.length&&!finito)festa();
   }
   function festa(){
-    finito=true;cancelAnimationFrame(raf);if(stream)stream.getTracks().forEach(t=>t.stop());
+    finito=true;molla();
     setTimeout(()=>{
       sc.classList.add("spente");vib([100,60,100,60,300]);
       [523,659,784,1047].forEach((f,i)=>setTimeout(()=>beep(f,i===3?.7:.18,.09),i*170));
@@ -752,29 +761,15 @@ function cake(done){
       setTimeout(done,5200);
     },900);
   }
-  box.onpointerdown=box.onpointermove=e=>{
-    if(!ready||finito||(e.type==="pointermove"&&!e.buttons&&e.pointerType==="mouse"))return;
-    const el=document.elementFromPoint(e.clientX,e.clientY),c=el&&el.closest("#candles .c.on");
-    if(c)spegni(3);
+  function molla(){clearInterval(giu);giu=0;box.classList.remove("soffio")}
+  sc.onpointerdown=e=>{
+    if(!ready||finito||giu)return;
+    e.preventDefault();try{sc.setPointerCapture(e.pointerId)}catch(x){}
+    box.classList.add("soffio");
+    giu=setInterval(()=>spegni(1),130);
   };
-  setTimeout(async()=>{
-    ready=true;
-    stream=await(micP||Promise.resolve(null));
-    if(finito){if(stream)stream.getTracks().forEach(t=>t.stop());return}
-    if(!stream){$("ckT").textContent="Spegni le candeline";$("ckSub").textContent="Passa il dito sulle fiamme";return}
-    const an=ac.createAnalyser();an.fftSize=1024;ac.createMediaStreamSource(stream).connect(an);
-    const d=new Float32Array(an.fftSize);let base=0,n=0,forte=0;
-    setTimeout(()=>{if(!finito)$("ckSub").textContent="Soffia forte vicino al microfono, oppure passa il dito"},6000);
-    (function ascolta(){
-      if(finito)return;
-      an.getFloatTimeDomainData(d);let q=0;for(let i=0;i<d.length;i++)q+=d[i]*d[i];
-      const liv=Math.sqrt(q/d.length);
-      if(n<25){base+=liv/25;n++}
-      else if(liv>Math.min(.3,Math.max(.09,base*4))){forte++;if(forte>5){box.classList.add("soffio");if(forte%3===0)spegni(liv>.22?3:2)}}
-      else{forte=0;box.classList.remove("soffio")}
-      raf=requestAnimationFrame(ascolta);
-    })();
-  },500+30*65+300);
+  sc.onpointerup=sc.onpointercancel=molla;
+  setTimeout(()=>{ready=true},500+30*65+300);
 }
 function quiz(done){
   const box=$("qOpts"),msg=$("qMsg");box.innerHTML="";msg.textContent="";msg.className="t";
@@ -783,7 +778,7 @@ function quiz(done){
     const b=document.createElement("button");b.type="button";b.textContent=n;
     b.onclick=()=>{
       if(ok)return;
-      if(n==="Mugello"){ok=true;askMic();b.classList.add("ok");msg.textContent="Esatto!";msg.className="t ok";vib([60,40,160]);beep(880,.12,.07);setTimeout(()=>beep(1320,.3,.07),130);setTimeout(done,1500)}
+      if(n==="Mugello"){ok=true;b.classList.add("ok");msg.textContent="Esatto!";msg.className="t ok";vib([60,40,160]);beep(880,.12,.07);setTimeout(()=>beep(1320,.3,.07),130);setTimeout(done,1500)}
       else{b.classList.add("no");b.disabled=true;msg.textContent="No, riprova";vib([80,50,80]);beep(180,.25,.08,"square")}
     };
     box.appendChild(b);
